@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علّمني آية، صدقة جارية على روح هشام على صالح</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#6d4aff;--bg:#fbf7ff;--card:#fff;--ink:#14231f;--soft:#efe9ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 Tajawal,sans-serif;text-align:center}
+main{max-width:440px;margin:auto;padding:16px 16px 130px}
+header{text-align:start}
+h1{font-size:1.8rem}
+header p{color:#5b6f69;font-size:.95rem}
+label{display:block;text-align:start;font-weight:700}
+select,button{font:inherit;border:0;border-radius:16px;padding:10px 16px;background:var(--soft);color:var(--ink);cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.94)}
+#sel{display:block;width:100%;margin:8px 0;background:var(--card);box-shadow:0 2px 10px #0000000d}
+.card{background:var(--card);border-radius:28px;padding:24px 18px;box-shadow:0 8px 30px #6d4aff1a}
+#simple{background:var(--soft);border-radius:14px;padding:8px 12px;color:var(--g)}
+#aya{font:2rem/2.4 "Amiri Quran",serif;padding:16px 0;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}}
+#num{color:#5b6f69;font-size:.85rem}
+#tafsir{text-align:start;margin-top:12px;border-top:1px solid var(--soft);padding-top:12px}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:16px 0}
+.bar{position:fixed;bottom:0;left:0;right:0;margin:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px #00000012;flex-wrap:nowrap}
+.main{background:var(--g);color:#fff;font-weight:700;min-width:140px;border-radius:30px}
+.playing .main{animation:pulse 1.4s infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 #6d4aff88}to{box-shadow:0 0 0 16px #6d4aff00}}
+progress{width:100%;height:10px;accent-color:var(--g)}
+.dua{margin-top:28px;background:var(--g);color:#fff;border-radius:24px;padding:18px}
+:focus-visible{outline:3px solid #f59e0b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header,label,.card,.row:not(.bar),progress,.dua{animation:up .8s both}
+label{animation-delay:.15s}.card{animation-delay:.3s}.row:not(.bar){animation-delay:.45s}.dua{animation-delay:.6s}
+@keyframes up{from{opacity:0;translate:0 60px}}
+h1::after{content:" 🌙";display:inline-block;animation:swing 2s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:-20deg}to{rotate:20deg;scale:1.2}}
+.bar{animation:up .8s .5s both}
+.main{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{scale:1.08}}
+#aya.go span{display:inline-block;animation:word .6s both}
+@keyframes word{from{opacity:0;translate:0 30px;scale:.4}}
+#wave{display:flex;justify-content:center;gap:5px;height:40px;align-items:center}
+#wave i{width:6px;height:8px;border-radius:6px;background:var(--g);opacity:.35}
+.playing #wave i{opacity:1;animation:eq .5s ease-in-out infinite alternate}
+@keyframes eq{to{height:38px}}
+.pop{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:9;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::after,#aya.go span{animation:none!important}.pop{display:none}}
+.name{background:var(--g);color:#fff;border-radius:24px;padding:14px;margin:10px 0 16px;text-align:center;animation:up .8s both}
+.name p{color:#fff}.name strong{display:block;font-size:2rem}
+.name,.dua,.main{background:linear-gradient(135deg,#6d4aff,#e4508f,#ff8a4c)}
+.name,.dua,.main{color:#fff;text-shadow:0 1px 3px #0005}
+#prev,#next{background:#ffe8d9}#done{background:#ffe3ef}
+#simple{background:#fff3d6;color:#7a4b00}
+
+.name,.dua{background-size:300% 300%;animation:up .8s both,flow 4s ease-in-out infinite alternate}
+@keyframes flow{from{background-position:0 0}to{background-position:100% 100%}}
+.name strong{animation:beat 2s ease-in-out infinite}
+.card{animation:up .8s .3s both,float 3s 1.1s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.fly{position:fixed;bottom:-50px;z-index:-1;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fly{display:none}.name,.dua,.card,.name strong{animation:none!important}}
+#go{display:block;width:100%;margin:8px 0 14px}
+#simple:empty{display:none}
+:root{--g:#c2367a;--bg:#eaf7ff;--soft:#ffe4f1;--ink:#24415c}
+.name,.dua,.main{background-image:linear-gradient(135deg,#ffb3d6,#a9dcff,#ffb3d6);color:#4a1d45;text-shadow:none}
+.name p{color:#4a1d45}
+.card{border:3px solid #a9dcff}
+#prev,#next{background:#cdeaff}#done{background:#ffd3e8}
+#simple{background:#e3f4ff;color:#1d5b85}
+</style>
+</head>
+<body>
+
+<header><h1>علّمني آية</h1><div class="name"><p>صدقة جارية على روح</p><strong>هشام على صالح</strong><p>رحمه الله</p></div></header>
+<main>
+<label>اختار السورة <select id="sel"></select></label>
+<label>روح لآية <select id="go"></select></label>
+<section class="card">
+<p id="simple"></p>
+<div id="aya" aria-live="polite">جاري التحميل…</div>
+<div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p id="num"></p>
+<p id="tafsir"></p>
+</section>
+<div class="row bar">
+<button id="prev">السابقة</button>
+<button id="play" class="main">اسمع وردّد</button>
+<button id="next">التالية</button>
+</div>
+<div class="row"><label>التكرار <select id="rep" style="margin:0"><option value="1">مرة</option><option value="3" selected>3 مرات</option><option value="5">5 مرات</option></select></label>
+<button id="done">حفظت السورة</button></div>
+<progress id="bar" value="0" max="114"></progress>
+<p id="count"></p>
+<p class="dua">اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسّع مدخله.</p>
+<div class="row"><button id="share">ابعت الموقع لحد تحبه</button></div>
+<p><small>النص والتفسير الميسر والتلاوة (الحصري) من alquran.cloud</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const H=[[1,"الفاتحة","بنحمد ربنا ونطلب منه يهدينا للطريق الصح."],[112,"الإخلاص","ربنا واحد، ومفيش حد زيه."],[113,"الفلق","بنطلب من ربنا يحمينا من أي شر حوالينا."],[114,"الناس","بنطلب من ربنا يحمينا من وسوسة الشيطان."],[108,"الكوثر","ربنا أدّى النبي خير كتير، فنشكره ونصلي له."],[103,"العصر","الكسبان اللي يؤمن ويعمل صالح ويوصّي بالحق والصبر."],[110,"النصر","لما ييجي نصر ربنا، نسبّحه ونستغفره."],[111,"المسد","اللي يحارب الحق، ماله مش هينفعه."],[109,"الكافرون","بنعبد ربنا وحده، ولكل واحد دينه."],[105,"الفيل","ربنا حمى الكعبة من أصحاب الفيل."],[106,"قريش","نعمة الأكل والأمان تستاهل نعبد ربنا."],[97,"القدر","ليلة القدر خير من ألف شهر."]];
+const S='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',').map((n,i)=>[i+1,n,(H.find(x=>x[0]===i+1)||[])[2]||'']);
+S.forEach((s,i)=>$('sel').add(new Option(s[0]+'. '+s[1],i)));
+let done=[];try{done=JSON.parse(localStorage.getItem('done'))||[]}catch(e){}
+let cur=H[Math.floor(Date.now()/6048e5)%H.length][0]-1,ay=0,data=null,left=0,req=0;
+const audio=new Audio();
+function stop(){audio.pause();left=0;document.body.classList.remove('playing');$('play').textContent='اسمع وردّد'}
+function progress(){$('bar').value=done.length;$('count').textContent=`حفظت ${done.length} من ${S.length} سورة`;$('done').textContent=done.includes(S[cur][0])?'محفوظة ✓':'حفظت السورة'}
+function show(){const a=data[0].ayahs[ay];let t=a.text;
+$('go').value=ay;
+if(ay===0&&S[cur][0]!==1&&S[cur][0]!==9)t=t.split(' ').slice(4).join(' ');
+const el=$('aya');el.textContent=t;el.style.animation='none';el.offsetWidth;el.style.animation='';
+$('num').textContent=`آية ${ay+1} من ${data[0].ayahs.length}`;$('tafsir').textContent=data[1].ayahs[ay].text}
+async function load(){stop();data=null;ay=0;$('go').replaceChildren();const id=++req;$('sel').value=cur;$('simple').textContent=S[cur][2];$('aya').textContent='جاري التحميل…';$('num').textContent=$('tafsir').textContent='';progress();
+try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${S[cur][0]}/editions/quran-uthmani,ar.muyassar,ar.husary`);if(!r.ok)throw 0;const j=await r.json();if(id!==req)return;data=j.data;$('go').replaceChildren(...data[0].ayahs.map((a,i)=>new Option('آية '+(i+1),i)));show()}
+catch(e){if(id===req)$('aya').textContent='السورة ما اتحملتش. اتأكد من النت واختارها تاني أو حدّث الصفحة.'}}
+function start(){audio.play().catch(()=>{stop();$('num').textContent='الصوت ما اشتغلش، جرّب تاني.'})}
+$('play').onclick=()=>{if(!data)return;if(left)return stop();left=+$('rep').value;audio.src=data[2].ayahs[ay].audio;document.body.classList.add('playing');$('play').textContent='وقّف';start()};
+audio.onended=()=>{if(--left>0){audio.currentTime=0;start()}else stop()};
+function move(d){if(!data)return;stop();ay=(ay+d+data[0].ayahs.length)%data[0].ayahs.length;show()}
+$('go').onchange=e=>{if(!data)return;stop();ay=+e.target.value;show()};
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('sel').onchange=e=>{cur=+e.target.value;load()};
+$('done').onclick=()=>{const n=S[cur][0];done=done.includes(n)?done.filter(x=>x!==n):[...done,n];try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}progress()};
+$('share').onclick=async()=>{if(location.protocol==='file:'){$('share').textContent='ارفع الموقع على استضافة الأول';return}
+try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);$('share').textContent='اللينك اتنسخ'}}catch(e){}};
+load();
+
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fly';s.setAttribute('aria-hidden','true');s.textContent=['⭐','🌸','🦋','🌙','✨','🏮'][i%6];s.style.left=Math.random()*95+'%';s.style.fontSize=20+Math.random()*16+'px';s.style.animationDuration=8+Math.random()*10+'s';s.style.animationDelay=-Math.random()*18+'s';document.body.append(s)}
+
+document.querySelectorAll('#wave i').forEach((b,i)=>b.style.animationDelay=(i%4)*.12+'s');
+new MutationObserver(()=>{const a=$('aya');if(!data||a.querySelector('span'))return;const w=a.textContent.split(' ');a.textContent='';a.classList.add('go');w.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.animationDelay=Math.min(i*.12,2)+'s';a.append(s,' ')})}).observe($('aya'),{childList:true});
+$('done').addEventListener('click',()=>{if(!done.includes(S[cur][0]))return;for(let i=0;i<40;i++){const s=document.createElement('span');s.className='pop';s.textContent=['⭐','🎉','✨','🌸'][i%4];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),4000)}});
+
+</script>
+</body>
+</html>
